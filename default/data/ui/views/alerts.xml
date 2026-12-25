@@ -1,0 +1,522 @@
+<dashboard version="2" theme="dark">
+    <label>Alerts</label>
+    <description>Optional: give an alert its owner, its priority and its runbook, or leave it out of the desk.</description>
+    <definition><![CDATA[
+{
+  "title": "Alerts",
+  "description": "Optional: give an alert its owner, its priority and its runbook, or leave it out of the desk.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/alert_desk_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/alert_desk_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/alert_desk_for_splunk/tabs/case_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/alert_desk_for_splunk/case",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/alert_desk_for_splunk/tabs/alerts_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/alert_desk_for_splunk/alerts",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/alert_desk_for_splunk/tabs/stats_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/alert_desk_for_splunk/stats",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/alert_desk_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/alert_desk_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/alert_desk_for_splunk/icons/app_sliders.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_08": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Alerts\nOptional: give an alert its owner, its priority and its runbook, or leave it out of the desk.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_09": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Result": {
+            "width": 330
+          },
+          "Alert": {
+            "width": 330
+          },
+          "Priority": {
+            "width": 100
+          },
+          "Runbook": {
+            "width": 260
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "save"
+      },
+      "title": "Result of the form above",
+      "description": "Keep Dry run to check, then choose Apply and Submit",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_10": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Alert": {
+            "width": 330
+          },
+          "Priority": {
+            "width": 100,
+            "rowBackgroundColors": "> table | seriesByName(\"Priority\") | matchValue(bg_prio)",
+            "rowColors": "> table | seriesByName(\"Priority\") | matchValue(fg_prio)"
+          },
+          "Ignored": {
+            "rowBackgroundColors": "> table | seriesByName(\"Ignored\") | matchValue(bg_ignore)",
+            "rowColors": "> table | seriesByName(\"Ignored\") | matchValue(fg_ignore)"
+          },
+          "Runbook": {
+            "width": 260
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Alerts that the desk follows",
+      "description": "An alert is here when Add to Triggered Alerts is on",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_prio": [
+          {
+            "match": "Critical",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "High",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Medium",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Low",
+            "value": "#1E4A66"
+          }
+        ],
+        "fg_prio": [
+          {
+            "match": "Critical",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "High",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Medium",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Low",
+            "value": "#FFFFFF"
+          }
+        ],
+        "bg_ignore": [
+          {
+            "match": "Yes",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_ignore": [
+          {
+            "match": "Yes",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "save": {
+      "type": "ds.search",
+      "name": "save",
+      "options": {
+        "query": "| makeresults\n| eval app=trim($p_app|s$), name=trim($p_name|s$), owner=trim($p_owner|s$), prio=$p_prio|s$, ignore=$p_ignore|s$, runbook=trim($p_runbook|s$)\n| foreach owner prio runbook\n    [ eval <<FIELD>>=if('<<FIELD>>'=\"-\",\"\",'<<FIELD>>') ]\n| eval problem=case(app=\"-\" OR name=\"-\",\"Write the app and the name of the alert\",runbook!=\"\" AND NOT match(runbook,\"^https://\"),\"The runbook is a link that starts with https://\"), k=md5(app.\"|\".name), updated=now(), updated_by=$env:user|s$\n| appendpipe\n    [ where isnull(problem) AND $p_mode|s$=\"apply\"\n    | table k app name owner prio ignore runbook updated updated_by\n    | outputlookup append=true key_field=k ad_rules\n    | where false() ]\n| eval result=case(isnotnull(problem),\"Not saved: \".problem,$p_mode|s$=\"apply\",\"Saved\",true(),\"Dry run: nothing was written. Choose Apply, then Submit\")\n| table result app name owner prio ignore runbook\n| rename result AS \"Result\", app AS \"App\", name AS \"Alert\", owner AS \"Owner\", prio AS \"Priority\", ignore AS \"Ignored\", runbook AS \"Runbook\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "list": {
+      "type": "ds.search",
+      "name": "list",
+      "options": {
+        "query": "| rest /servicesNS/-/-/saved/searches splunk_server=local count=0 search=\"alert.track=1\"\n| eval app='eai:acl.app', name=title\n| table app name disabled alert.severity\n| rename alert.severity AS sev\n| eval active=if(tostring(disabled)=\"1\",\"No\",\"Yes\")\n| lookup ad_rules name AS name app AS app OUTPUT owner prio ignore runbook\n| eval ignore=coalesce(ignore,\"No\")\n| sort 0 app name\n| table app name active owner prio ignore runbook\n| rename app AS \"App\", name AS \"Alert\", active AS \"Active\", owner AS \"Owner\", prio AS \"Priority\", ignore AS \"Ignored\", runbook AS \"Runbook\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "in_app": {
+      "type": "input.text",
+      "title": "App of the alert",
+      "options": {
+        "token": "p_app",
+        "defaultValue": "-"
+      }
+    },
+    "in_name": {
+      "type": "input.text",
+      "title": "Alert, exact name",
+      "options": {
+        "token": "p_name",
+        "defaultValue": "-"
+      }
+    },
+    "in_owner": {
+      "type": "input.text",
+      "title": "Owner",
+      "options": {
+        "token": "p_owner",
+        "defaultValue": "-"
+      }
+    },
+    "in_prio": {
+      "type": "input.dropdown",
+      "title": "Priority",
+      "options": {
+        "token": "p_prio",
+        "defaultValue": "-",
+        "items": [
+          {
+            "label": "From the alert",
+            "value": "-"
+          },
+          {
+            "label": "Critical",
+            "value": "Critical"
+          },
+          {
+            "label": "High",
+            "value": "High"
+          },
+          {
+            "label": "Medium",
+            "value": "Medium"
+          },
+          {
+            "label": "Low",
+            "value": "Low"
+          }
+        ]
+      }
+    },
+    "in_ignore": {
+      "type": "input.dropdown",
+      "title": "Leave out",
+      "options": {
+        "token": "p_ignore",
+        "defaultValue": "No",
+        "items": [
+          {
+            "label": "No",
+            "value": "No"
+          },
+          {
+            "label": "Yes",
+            "value": "Yes"
+          }
+        ]
+      }
+    },
+    "in_runbook": {
+      "type": "input.text",
+      "title": "Runbook (https link)",
+      "options": {
+        "token": "p_runbook",
+        "defaultValue": "-"
+      }
+    },
+    "in_mode": {
+      "type": "input.dropdown",
+      "title": "Mode",
+      "options": {
+        "token": "p_mode",
+        "defaultValue": "dry",
+        "items": [
+          {
+            "label": "Dry run",
+            "value": "dry"
+          },
+          {
+            "label": "Apply",
+            "value": "apply"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "p_app": {
+          "value": "-"
+        },
+        "p_name": {
+          "value": "-"
+        },
+        "p_owner": {
+          "value": "-"
+        },
+        "p_prio": {
+          "value": "-"
+        },
+        "p_ignore": {
+          "value": "No"
+        },
+        "p_runbook": {
+          "value": "-"
+        },
+        "p_mode": {
+          "value": "dry"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 904,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false,
+      "submitButton": true,
+      "submitOnDashboardLoad": true
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 94,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 122,
+          "y": 14,
+          "w": 94,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 224,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 342,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 468,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 190
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 370,
+          "w": 1400,
+          "h": 500
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_app",
+      "in_name",
+      "in_owner",
+      "in_prio",
+      "in_ignore",
+      "in_runbook",
+      "in_mode"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
